@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VSL Aprovacao</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Montserrat", sans-serif;
+      background: transparent;
+      color: #111;
+    }
+
+    /* Proporção do player: precisa bater com o vídeo no Panda.
+       9/16 = bem alto (pode gerar faixa preta em cima/baixo se o vídeo for um pouco “mais largo”).
+       3/4 = retrato comum; 4/5 = entre 3/4 e 9/16; 1/1 = quadrado. */
+    :root {
+      --vsl-aspect: 3 / 4;
+      --vsl-max-width: min(100%, 380px);
+      --vsl-frame-radius: 12px;
+      --vsl-frame-pad: 8px;
+      --vsl-border-gradient: linear-gradient(
+        90deg,
+        #045CA8 0%,
+        #0a6d9e 40%,
+        #159a7a 72%,
+        #1fa88a 100%
+      );
+    }
+
+    .vsl-section {
+      width: 100%;
+      max-width: var(--vsl-max-width);
+      margin: 0 auto;
+    }
+
+    .logo-rpx {
+      display: block;
+      max-width: 140px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 6px;
+      object-fit: contain;
+    }
+
+    .vsl-title {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #045CA8;
+      line-height: 1.35;
+      margin-bottom: 10px;
+      padding: 0 8px;
+    }
+
+    .vsl-subtitle {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .vsl-frame {
+      padding: var(--vsl-frame-pad);
+      border-radius: var(--vsl-frame-radius);
+      background: var(--vsl-border-gradient);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .vsl-frame-inner {
+      border-radius: calc(var(--vsl-frame-radius) - var(--vsl-frame-pad));
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .vsl-progress-outer {
+      padding: 6px 0 10px;
+      background: transparent;
+      border-top: 0;
+    }
+
+    .vsl-progress-track {
+      position: relative;
+      height: 18px;
+      background: #eef2f6;
+      border-radius: 0;
+      border: none;
+      overflow: hidden;
+      /* Quase a largura útil da moldura: laranja começa/termina alinhada à trilha */
+      width: calc(100% - 5px);
+      margin: 0 auto;
+    }
+
+    .vsl-progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, #ffb347, #F3920B);
+      border-radius: 0;
+      transition: none;
+    }
+
+    .vsl-progress-thumb {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 16px;
+      height: 16px;
+      margin-left: -8px;
+      transform: translateY(-50%);
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #F3920B;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .vsl-video-wrap {
+      position: relative;
+      width: 100%;
+      margin: 0 auto;
+      background: #000;
+      aspect-ratio: var(--vsl-aspect);
+    }
+
+    .vsl-video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <section class="vsl-section" aria-labelledby="vslTitle">
+    <img src="LOGO-RPX.png" class="logo-rpx" alt="Raspadinha CAIXA" />
+    <h2 class="vsl-title" id="vslTitle">Solicitando a aprovação do seu recebimento...</h2>
+    <p class="vsl-subtitle" id="vslSubtitle">Por favor, aguarde uns segundos.</p>
+
+    <div class="vsl-frame">
+      <div class="vsl-frame-inner">
+        <div class="vsl-progress-outer">
+          <div class="vsl-progress-track">
+            <div class="vsl-progress-fill" id="vslProgressFill"></div>
+            <div class="vsl-progress-thumb" id="vslProgressThumb" aria-hidden="true">✓</div>
+          </div>
+        </div>
+        <div class="vsl-video-wrap">
+          <iframe
+            id="panda-43885184-4273-4e5f-ae2d-019f79a8d9eb"
+            title="Vídeo"
+            src="https://player-vz-efbc6cd6-20f.tv.pandavideo.com.br/embed/?v=43885184-4273-4e5f-ae2d-019f79a8d9eb"
+            allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen
+            fetchpriority="high"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const DURACAO_MS = 45000;
+    const fillEl = document.getElementById("vslProgressFill");
+    const thumbEl = document.getElementById("vslProgressThumb");
+    const titleEl = document.getElementById("vslTitle");
+    const subtitleEl = document.getElementById("vslSubtitle");
+
+    function atualizarBarraProgresso() {
+      const t0 = performance.now();
+
+      function frame(now) {
+        const elapsed = now - t0;
+        const p = Math.min(100, (elapsed / DURACAO_MS) * 100);
+        fillEl.style.width = p + "%";
+        thumbEl.style.left = p + "%";
+
+        if (p < 100) {
+          requestAnimationFrame(frame);
+        } else {
+          titleEl.textContent = "Seu valor foi aprovado para recebimento!";
+          subtitleEl.textContent = "Prossiga com o atendimento para liberação.";
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    atualizarBarraProgresso();
+  </script>
+</body>
+</html>

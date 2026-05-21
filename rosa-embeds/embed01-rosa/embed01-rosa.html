@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serasa Score</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    .score-section {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px;
+      gap: 10px;
+    }
+
+    .score-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .score-label {
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* ✅ 14px */
+    .score-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #222;
+      line-height: 1.2;
+    }
+
+    .gauge {
+      position: relative;
+      width: 90px;
+      height: 68px;
+    }
+
+    .gauge svg {
+      width: 90px;
+      height: 48px;
+    }
+
+    .gauge-number {
+      font-size: 20px;
+      font-weight: 800;
+      position: absolute;
+      width: 100%;
+      bottom: 12px;
+      text-align: center;
+    }
+
+    .gauge-sub {
+      font-size: 10px;
+      position: absolute;
+      width: 100%;
+      bottom: 0;
+      text-align: center;
+      color: #999;
+    }
+
+    .gauge-progress {
+      stroke-dasharray: 95;
+      stroke-dashoffset: 95;
+      animation: loadGauge 900ms ease-out forwards;
+    }
+
+    @keyframes loadGauge {
+      from { stroke-dashoffset: 95; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+    }
+
+    .icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-box svg {
+      width: 20px;
+      height: 20px;
+      fill: #fff;
+    }
+
+    .row-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 100%;
+    }
+
+    .row-label {
+      font-size: 11px;
+      color: #888;
+    }
+
+    /* ✅ 14px */
+    .row-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .alert-box {
+      background: #f0f0f0;
+      margin: 4px 8px 10px 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #444;
+      border-radius: 14px;
+    }
+
+    .alert-box strong {
+      color: #1a1a1a;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="score-section">
+    <div class="score-left">
+      <span class="score-label">Serasa Score</span>
+      <span class="score-title">Seu score<br>está baixo</span>
+    </div>
+
+    <div class="gauge">
+      <svg viewBox="0 0 110 60">
+        <path d="M 10 55 A 45 45 0 0 1 100 55"
+              fill="none"
+              stroke="#e5e5e5"
+              stroke-width="9"
+              stroke-linecap="round"/>
+
+        <path class="gauge-progress"
+              d="M 10 55 A 45 45 0 0 1 33 17"
+              fill="none"
+              stroke="#e53e3e"
+              stroke-width="9"
+              stroke-linecap="round"/>
+      </svg>
+
+      <div class="gauge-number" id="score-number">0</div>
+      <div class="gauge-sub">de 1000</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="icon-box">
+      <svg viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="white" stroke-width="1.8"/>
+        <circle cx="8.5" cy="11" r="2.5" fill="white"/>
+        <path d="M4 18c0-2 2-3 4.5-3s4.5 1 4.5 3" fill="white"/>
+      </svg>
+    </div>
+    <div class="row-content">
+      <span class="row-label">Situação para CPF</span>
+      <span class="row-value">Negativado</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="icon-box">
+      <svg viewBox="0 0 24 24">
+        <path d="M6 2h9l5 5v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="white" stroke-width="1.8"/>
+      </svg>
+    </div>
+    <div class="row-content">
+      <span class="row-label">(4) Dívidas Ativas</span>
+      <span class="row-value">R$ 5.823,97</span>
+    </div>
+  </div>
+
+  <div class="alert-box">
+    Portador do <strong>CPF n° <span id="cpf-display">---</span></strong> possui 4 dívidas entre os valores de <strong>R$1.245,74 a R$4.578,23</strong> com prazo final <span id="data-hoje"></span>
+  </div>
+
+</div>
+
+<script>
+function animateScore(id, start, end, duration) {
+  const el = document.getElementById(id);
+  const startTime = performance.now();
+
+  function update(t) {
+    const progress = Math.min((t - startTime) / duration, 1);
+    const value = Math.floor(start + (end - start) * progress);
+    el.textContent = value;
+    if (progress < 1) requestAnimationFrame(update);
+  }
+
+  requestAnimationFrame(update);
+}
+
+function formatCPF(cpf) {
+  const digits = String(cpf || '').replace(/\D/g, '');
+  if (digits.length === 11) {
+    return digits.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+  }
+  return cpf || '---';
+}
+
+function getCPFFromURL() {
+  const params = new URLSearchParams(window.location.search);
+  return params.get('cpf') || '{{cpf}}';
+}
+
+document.getElementById('cpf-display').textContent =
+  formatCPF(getCPFFromURL());
+
+animateScore("score-number", 0, 258, 900);
+</script>
+<script>
+function formatarDataHoje() {
+  const hoje = new Date();
+
+  const dia = String(hoje.getDate()).padStart(2, '0');
+  const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+  const ano = hoje.getFullYear();
+
+  return `${dia}/${mes}/${ano}`;
+}
+
+document.getElementById("data-hoje").textContent = formatarDataHoje();
+</script>
+
+
+</body>
+</html>

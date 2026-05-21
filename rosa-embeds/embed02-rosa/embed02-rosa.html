@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verificando Acordos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 480px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+    }
+
+    .header {
+      background: #e91e8c;
+      padding: 18px 24px 16px 24px;
+    }
+
+    .header-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 17px;
+      font-weight: 900;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    }
+
+    .progress-track {
+      background: #ffffff;
+      border-radius: 999px;
+      height: 14px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #74aaff, #2563eb);
+      border-radius: 999px;
+      transition: width 0.5s linear;
+    }
+
+    .vsl-area {
+      background: #c5d5f0;
+      padding: 0;
+    }
+
+    .vsl-area > div {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <div class="header">
+      <div class="header-title" id="header-title">Verificando acordos...<span id="icon">  </span></div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="vsl-area">
+      <div style="position:relative;padding-top:133.33333333333331%;">
+        <iframe
+          id="panda-8056cbfd-f026-4951-ad53-443c8457708e"
+          src="https://player-vz-efbc6cd6-20f.tv.pandavideo.com.br/embed/?v=8056cbfd-f026-4951-ad53-443c8457708e"
+          style="border:none;position:absolute;top:0;left:0;"
+          allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture"
+          allowfullscreen="true"
+          width="100%"
+          height="100%"
+          fetchpriority="high">
+        </iframe>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const DURATION = 60000;
+    const fill    = document.getElementById('progress-fill');
+    const titleEl = document.getElementById('header-title');
+
+    const start = performance.now();
+    let done = false;
+
+    function step(now) {
+      const pct = Math.min(((now - start) / DURATION) * 100, 100);
+      fill.style.width = pct + '%';
+      if (pct < 100) {
+        requestAnimationFrame(step);
+      } else if (!done) {
+        done = true;
+        document.getElementById('icon').textContent = '';
+        titleEl.innerHTML = 'Acordo encontrado!';
+      }
+    }
+
+    requestAnimationFrame(step);
+  </script>
+</body>
+</html>
